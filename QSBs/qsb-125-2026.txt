@@ -1,0 +1,91 @@
+
+             ---===[ Qubes Security Bulletin 125 ]===---
+
+                              2026-11-26
+
+    x86: Incorrect ordering of page-freeing and p2m flush (XSA-535)
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+On 2026-11-26, the Xen Project published XSA-525, "x86: Incorrect
+ordering of page-freeing and p2m flush"
+(CVE-2026-119781,CVE-2026-119782,CVE-2026-119783) [5]:
+| For HVM and PVH guests using HAP, Xen defers the TLB flush that follows
+| a p2m change until the p2m lock is released, so that several changes
+| done under the same locked region issue a single flush.
+| 
+| Some paths that remove a page from the p2m however drop the last
+| reference to the page before that flush is done.  The page is then
+| freed, and can be reused, while stale TLB entries still allow the guest
+| to access it.
+
+
+Impact
+-------
+
+On affected system any PVH/HVM qube can use this vulnerability to
+compromise other VMs, including dom0.
+
+Affected systems
+-----------------
+
+All supported Qubes OS versions are affected. Only Intel systems are
+affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0:
+  - Xen packages, versions 4.19.6-6
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. Once the packages are
+available to your Qubes OS system, you should install them as described
+in the "User action" section above.
+
+After you have installed the packages listed above, you must restart
+dom0 in order for the security updates to take effect.
+
+If you use Anti Evil Maid, you must reseal your secret passphrase to new
+PCR values, as PCR18+19 changes when Xen binaries are updated.
+
+Credits
+--------
+
+See the original Xen Security Advisory. [5]
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://xenbits.xen.org/xsa/advisory-525.html
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

@@ -15,7 +15,7 @@ described in the "Patching" section below.
 Summary
 --------
 
-On 2026-11-26, the Xen Project published XSA-525, "x86: Incorrect
+On 2026-11-26, the Xen Project published XSA-535, "x86: Incorrect
 ordering of page-freeing and p2m flush"
 (CVE-2026-119781,CVE-2026-119782,CVE-2026-119783) [5]:
 | For HVM and PVH guests using HAP, Xen defers the TLB flush that follows
@@ -84,7 +84,7 @@ References
 [2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
 [3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
 [4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
-[5] https://xenbits.xen.org/xsa/advisory-525.html
+[5] https://xenbits.xen.org/xsa/advisory-535.html
 
 --
 The Qubes Security Team

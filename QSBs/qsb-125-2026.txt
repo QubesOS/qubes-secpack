@@ -3,7 +3,7 @@
 
                               2026-11-26
 
-    x86: Incorrect ordering of page-freeing and p2m flush (XSA-535)
+      Incorrect ordering of page-freeing and p2m flush (XSA-535)
 
 User action
 ------------
@@ -21,7 +21,7 @@ ordering of page-freeing and p2m flush"
 | For HVM and PVH guests using HAP, Xen defers the TLB flush that follows
 | a p2m change until the p2m lock is released, so that several changes
 | done under the same locked region issue a single flush.
-| 
+|
 | Some paths that remove a page from the p2m however drop the last
 | reference to the page before that flush is done.  The page is then
 | freed, and can be reused, while stale TLB entries still allow the guest

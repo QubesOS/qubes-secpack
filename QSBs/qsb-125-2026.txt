@@ -16,28 +16,28 @@ Summary
 --------
 
 On 2026-11-26, the Xen Project published XSA-535, "x86: Incorrect
-ordering of page-freeing and p2m flush"
-(CVE-2026-119781,CVE-2026-119782,CVE-2026-119783) [5]:
-| For HVM and PVH guests using HAP, Xen defers the TLB flush that follows
-| a p2m change until the p2m lock is released, so that several changes
-| done under the same locked region issue a single flush.
+ordering of page-freeing and p2m flush" (CVE-2026-119781,
+CVE-2026-119782, CVE-2026-119783) [5]:
+| For HVM and PVH guests using HAP, Xen defers the TLB flush that
+| follows a p2m change until the p2m lock is released, so that several
+| changes done under the same locked region issue a single flush.
 |
 | Some paths that remove a page from the p2m however drop the last
 | reference to the page before that flush is done.  The page is then
-| freed, and can be reused, while stale TLB entries still allow the guest
-| to access it.
-
+| freed, and can be reused, while stale TLB entries still allow the
+| guest to access it.
 
 Impact
 -------
 
-On affected system any PVH/HVM qube can use this vulnerability to
-compromise other VMs, including dom0.
+On affected systems, a compromised PVH or HVM qube can attempt to
+exploit this vulnerability in order to compromise other qubes, including
+dom0.
 
 Affected systems
 -----------------
 
-All supported Qubes OS versions are affected. Only Intel systems are
+All supported Qubes OS releases are affected. Only Intel systems are
 affected.
 
 Patching

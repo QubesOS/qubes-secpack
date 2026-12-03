@@ -1,0 +1,83 @@
+
+             ---===[ Qubes Security Bulletin 128 ]===---
+
+                             2026-12-04
+
+          Bypass for forced colorful frame of some windows
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+An override-redirect flag in the X11 protocol tells the window manager
+not to manage a particular window. It's commonly used for objects like
+tooltips and menus, where full window decoration is undesired. In
+those cases, Qubes GUI daemon is responsible for drawing a border in
+the color of the qube owning that window. Unfortunately, that code
+mishandled the case a window with content smaller than the border
+width (while the full window size was larger) and skipped drawing the
+border.
+
+Impact
+-------
+
+A malicious qube can show a window with no normal decorations but with
+a white border, instead of a border in its own color.
+
+Affected systems
+-----------------
+
+All supported Qubes OS releases are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0, and any template used for Interface Qube:
+  - qubes-gui-daemon package, version 4.3.19
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. Once the packages are
+available to your Qubes OS system, you should install them as described
+in the "User action" section above.
+
+After you have installed the packages listed above, you must all
+running qubes in order for the security updates to take effect.
+
+Credits
+--------
+
+The issue was reported by faycalbaklouti.
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+TODO
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

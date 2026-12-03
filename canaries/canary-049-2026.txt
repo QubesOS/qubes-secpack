@@ -8,7 +8,7 @@ Statements
 The Qubes security team members who have digitally signed this file [1]
 state the following:
 
-1. The date of issue of this canary is December 02, 2026.
+1. The date of issue of this canary is December 03, 2026.
 
 2. There have been 125 Qubes security bulletins published so far.
 
@@ -60,7 +60,7 @@ the statements made here.
 Proof of freshness
 -------------------
 
-Wed, 02 Dec 2026 21:45:19 +0000
+Thu, 03 Dec 2026 00:16:19 +0000
 
 Source: DER SPIEGEL - International (https://www.spiegel.de/international/index.rss)
 In House: DER SPIEGEL Reporter Attacked by Settlers in West Bank
@@ -84,7 +84,7 @@ US considering new Arctic strategy that would push allies to ramp up security sp
 Confusion as hundreds feared dead in boat incident off Mauritania
 
 Source: Bitcoin
-00000000000000000001d3918881d21ccc1afd94633adaf304c3b76d5087fe3e
+00000000000000000001babf58aa418c14918906650b8eee092af3ab1aad634d
 
 
 Footnotes

@@ -1,0 +1,94 @@
+
+             ---===[ Qubes Security Bulletin 127 ]===---
+
+                              2026-12-04
+
+                      Clipboard injection issues
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+A fix for QSB-13 use a timestamp of the last clipboard operation to
+prevent a malicious qube to delay its "clipboard copy" operation and
+inject clipboard content when user didn't expected it. Unfortunately a
+change in Qubes OS 4.3 made it ineffective in two cases:
+
+1. After a clipboard is pasted to another qube that didn't copied
+anything recently - then the malicious qube can injects its clipboard
+content to the global clipboard.
+2. In case of invalid request - then the clipboard is cleared even if
+normal copy would not be allowed.
+
+Impact
+-------
+
+In some cases a malicious qube can replace content of the global
+clipboard at the point when normally clipboard should be empty (after
+previous paste). The normal operation (first copy from one qube, then
+paste to another) is not affected, but if user fails/forgets to do the
+copy operation first, the clipboard may contain maliciously-injected
+content.
+
+The second case allows only clearing the clipboard, which qualifies
+only as denial-of-service attack. But it's included in the description
+for completeness.
+
+
+Affected systems
+-----------------
+
+All supported Qubes OS releases are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0, and any template used for Interface Qube:
+  - qubes-gui-daemon package, version 4.3.19
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. Once the packages are
+available to your Qubes OS system, you should install them as described
+in the "User action" section above.
+
+After you have installed the packages listed above, you must all
+running qubes in order for the security updates to take effect.
+
+Credits
+--------
+
+The issue was first reported by hippalecryon, and soon after by
+faycalbaklouti.
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

@@ -1,9 +1,9 @@
 
              ---===[ Qubes Security Bulletin 126 ]===---
 
-                              2026-12-03
+                              2026-12-04
 
-         insufficient grant unmapping checks for HVM/PVH domains
+       Insufficient grant unmapping checks for HVM and PVH domains
 
 User action
 ------------
@@ -20,19 +20,20 @@ grant unmapping checks for HVM domains" (CVE-2026-142564) [5]:
 | Grants allow a domain to map pages of another domain, either read-only
 | or writable.  When an x86 HVM or PVH guest unmaps a grant, Xen checks
 | that the address given by the guest holds a grant mapping of the right
-| page, but not whether that mapping is the read-only or the writable one.
-| 
-| A HVM/PVH domain which has the same page mapped both writable and read-only
-| can therefore ask Xen to remove its writable mapping while naming the
-| read-only one.  Xen then no longer accounts for a writable mapping, but
-| the guest still has it.
-| 
+| page, but not whether that mapping is the read-only or the writable
+| one.
+|
+| A HVM/PVH domain which has the same page mapped both writable and
+| read-only can therefore ask Xen to remove its writable mapping while
+| naming the read-only one.  Xen then no longer accounts for a writable
+| mapping, but the guest still has it.
+|
 | This is the same problem that XSA-234 fixed for PV guests.
 
 Impact
 -------
 
-On affected systems, a compromised PVH or HVM qube can attempt to
+On affected systems, a compromised HVM or PVH qube can attempt to
 exploit this vulnerability in order to compromise other qubes, including
 dom0.
 

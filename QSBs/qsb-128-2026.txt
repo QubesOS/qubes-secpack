@@ -19,15 +19,11 @@ An override-redirect flag in the X11 protocol tells the window manager
 not to manage a particular window. It's commonly used for objects like
 tooltips and menus, where full window decorations are undesired. In
 those cases, the Qubes GUI daemon is responsible for drawing a frame in
-the color of the qube that owns the window. Unfortunately, that code
-mishandles the case of a window whose initial pixel content has a size
-smaller than the frame width (while the created window size is larger)
-and skips drawing the border. Afterward, the pixel content size can be
-increased without triggering the drawing of the border again. In other
-words, a window managed by the Qubes GUI daemon shows an image of the
-window from inside the qube, but the size of that image may (at least
-temporarily) be different from the size of the window visible to the
-user.
+the color of the qube that owns the window. A window managed by the
+Qubes GUI daemon shows an image of the window from inside the qube, but
+the size of that image may (at least temporarily) be different from the
+size of the window visible to the user. Unfortunately this special case
+wasn't properly accounted for when enforcing the window border.
 
 Impact
 -------

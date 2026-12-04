@@ -3,7 +3,7 @@
 
                               2026-12-04
 
-       Insufficient grant unmapping checks for HVM and PVH domains
+ Insufficient grant unmapping checks for HVM and PVH domains (XSA-543)
 
 User action
 ------------

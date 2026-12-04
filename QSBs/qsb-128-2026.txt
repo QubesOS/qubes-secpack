@@ -3,7 +3,7 @@
 
                              2026-12-04
 
-          Bypass for forced colorful frame of some windows
+               Colored frame bypass on certain windows
 
 User action
 ------------
@@ -17,18 +17,23 @@ Summary
 
 An override-redirect flag in the X11 protocol tells the window manager
 not to manage a particular window. It's commonly used for objects like
-tooltips and menus, where full window decoration is undesired. In
-those cases, Qubes GUI daemon is responsible for drawing a border in
-the color of the qube owning that window. Unfortunately, that code
-mishandled the case a window with content smaller than the border
-width (while the full window size was larger) and skipped drawing the
-border.
+tooltips and menus, where full window decorations are undesired. In
+those cases, the Qubes GUI daemon is responsible for drawing a frame in
+the color of the qube that owns the window. Unfortunately, that code
+mishandles the case of a window whose initial pixel content has a size
+smaller than the frame width (while the created window size is larger)
+and skips drawing the border. Afterward, the pixel content size can be
+increased without triggering the drawing of the border again. In other
+words, a window managed by the Qubes GUI daemon shows an image of the
+window from inside the qube, but the size of that image may (at least
+temporarily) be different from the size of the window visible to the
+user.
 
 Impact
 -------
 
-A malicious qube can show a window with no normal decorations but with
-a white border, instead of a border in its own color.
+A malicious qube can show a window with no normal decorations and with
+a white border instead of a frame in its own color.
 
 Affected systems
 -----------------
@@ -76,7 +81,6 @@ References
 [2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
 [3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
 [4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
-TODO
 
 --
 The Qubes Security Team

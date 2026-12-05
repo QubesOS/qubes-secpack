@@ -43,7 +43,7 @@ The following packages contain security updates that address the
 vulnerabilities described in this bulletin:
 
   For Qubes 4.3, in dom0, and any template used for Interface Qube:
-  - qubes-gui-daemon package, version 4.3.19
+  - qubes-gui-daemon package, version 4.3.20
 
 These packages will migrate from the security-testing repositories to
 the current (stable) repositories after being tested by the community.

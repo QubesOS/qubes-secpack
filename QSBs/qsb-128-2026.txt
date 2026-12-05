@@ -1,7 +1,7 @@
 
              ---===[ Qubes Security Bulletin 128 ]===---
 
-                             2026-12-04
+                             2026-12-05
 
                Colored frame bypass on certain windows
 
@@ -22,8 +22,8 @@ those cases, the Qubes GUI daemon is responsible for drawing a frame in
 the color of the qube that owns the window. A window managed by the
 Qubes GUI daemon shows an image of the window from inside the qube, but
 the size of that image may (at least temporarily) be different from the
-size of the window visible to the user. Unfortunately this special case
-wasn't properly accounted for when enforcing the window border.
+size of the window visible to the user. Unfortunately, this special case
+isn't properly accounted for when enforcing the window border.
 
 Impact
 -------

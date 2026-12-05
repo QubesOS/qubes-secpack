@@ -1,7 +1,7 @@
 
              ---===[ Qubes Security Bulletin 127 ]===---
 
-                              2026-12-04
+                              2026-12-05
 
                      Global clipboard injection
 
@@ -34,10 +34,10 @@ In QSB-13 [5], we wrote:
 | been a shell command), this would present a security problem.
 
 At the time, this vulnerability was fixed by using the timestamp of the
-last global clipboard operation to prevent the malicious qube from
-intentionally delaying the time at which it copies content into the
-global clipboard. Unfortunately, a change in Qubes OS 4.3 rendered this
-prior fix ineffective in two cases:
+last global clipboard operation to prevent a malicious qube from
+intentionally delaying the time at which it copies content to the global
+clipboard. Unfortunately, a change in Qubes OS 4.3 rendered this prior
+fix ineffective in two cases:
 
 1. If content is pasted from the global clipboard into a qube that
    hasn't copied anything to the global clipboard recently, the
@@ -51,33 +51,41 @@ prior fix ineffective in two cases:
 Impact
 -------
 
-The impact is as follows for each of the two cases described above.
-After pressing the copy key combination with a malicious qube in focus:
+In both cases described above, the user must first press the global
+clipboard copy shortcut (Ctrl+Shift+C by default) while a window
+belonging to a malicious qube is in focus. After that, the impact for
+each of the two cases is as follows:
 
-1. This malicious qube can inject content into the global clipboard at a
-   time when the global clipboard should be empty (after content has
-   been pasted from the global clipboard). This does not affect normal
-   usage, in which the user first copies from one qube to the global
-   clipboard, then pastes from the global clipboard into another qube,
-   because copying to the global clipboard replaces whatever malicious
-   content might be there with user-selected content, and the malicious
-   qube can't inject malicious content until after the user-selected
-   content has been pasted. However, if the user fails to copy to the
-   global clipboard first or accidentally pastes from the global
-   clipboard twice in a row (e.g., due to forgetting or pressing keys
-   incorrectly), then any pastes not preceded by copies could contain
-   maliciously-injected content. However, in all cases, both dom0
-   notifications and the Global Clipboard widget continue to accurately
-   report both the size of the global clipboard contents and their
-   source.
+1. The malicious qube can inject content into the global clipboard at a
+   time when the global clipboard is supposed to be empty (after content
+   has been pasted from the global clipboard, which normally clears the
+   clipboard). This does not affect normal usage, in which the user
+   first copies from a non-malicious qube to the global clipboard, then
+   pastes from the global clipboard into another qube, because copying
+   user-selected content to the global clipboard replaces whatever
+   malicious content might be there with the user-selected content, and
+   the malicious qube can't inject malicious content until after the
+   user-selected content has been pasted. However, if the user fails to
+   copy user-selected content to the global clipboard prior to pasting
+   or accidentally pastes from the global clipboard twice in a row
+   (e.g., due to forgetting or pressing keys incorrectly), then any
+   paste actions not preceded by non-malicious copy actions could
+   contain maliciously-injected content.
 
-2. This malicious qube can clear the contents of the global clipboard
+2. The malicious qube can clear the contents of the global clipboard
    when it should not be able to do so. This merely amounts to a
    denial-of-service attack, but it's included here for completeness.
 
-The user could notice that the notification for successfully copying
-does not as usual appear shortly after pressing the key combination for
-the malicious qube.
+In both cases, both dom0 notifications and the Global Clipboard widget
+continue to accurately report both the size of the global clipboard
+contents and their source (i.e., the qube from which they were copied to
+the global clipboard), which may alert users to any attempted attacks.
+In addition, such a notification normally appears immediately after the
+user presses the global clipboard copy shortcut (Ctrl+Shift+C by
+default), but in the cases described above, no such notification would
+appear (since the malicious qube is intentionally delaying the time at
+which it copies content to the global clipboard), which may, again,
+alert users to any attempted attacks.
 
 Affected systems
 -----------------
@@ -90,7 +98,7 @@ Patching
 The following packages contain security updates that address the
 vulnerabilities described in this bulletin:
 
-  For Qubes 4.3, in dom0, and any template used for Interface Qube:
+  For Qubes 4.3, in dom0 and any template used for the Interface Qube:
   - qubes-gui-daemon package, version 4.3.19
 
 These packages will migrate from the security-testing repositories to

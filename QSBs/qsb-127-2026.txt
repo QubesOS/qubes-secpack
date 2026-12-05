@@ -1,0 +1,141 @@
+
+             ---===[ Qubes Security Bulletin 127 ]===---
+
+                              2026-12-05
+
+                     Global clipboard injection
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+In QSB-13 [5], we wrote:
+
+| In the first attack scenario (clipboard injection attack), the
+| malicious AppVM, which the physical user has selected for copy-from
+| operation (i.e. the user selected one of its windows and pressed the
+| Qubes unspoofable clipboard copy key combination, typically
+| Ctrl-Shift-C), delays its response (which contain the contents of the
+| clipboard) for an extended period of time, hoping the user might
+| select another AppVM and issue another copy-from clipboard operation
+| in the meantime. If the attacker guesses the timing correctly and now
+| completes the response after the 2nd AppVM responded with its
+| clipboard contents, the Qubes GUI daemon serving the 1st (malicious)
+| AppVM will now overwrite the Qubes global clipboard with the data
+| provided by the 1st (malicious) AppVM. If the 2nd AppVM was considered
+| trusted and the clipboard copied from this 2nd AppVM was supposed to
+| be used as sensitive input into some other AppVM (e.g. it might have
+| been a shell command), this would present a security problem.
+
+At the time, this vulnerability was fixed by using the timestamp of the
+last global clipboard operation to prevent a malicious qube from
+intentionally delaying the time at which it copies content to the global
+clipboard. Unfortunately, a change in Qubes OS 4.3 rendered this prior
+fix ineffective in two cases:
+
+1. If content is pasted from the global clipboard into a qube that
+   hasn't copied anything to the global clipboard recently, the
+   malicious qube can then inject content into the global clipboard.
+
+2. If the malicious qube makes an invalid request when attempting to
+   copy to the global clipboard, the global clipboard is cleared, even
+   if a valid request from that qube to copy to the global clipboard
+   wouldn't have been allowed anyway.
+
+Impact
+-------
+
+In both cases described above, the user must first press the global
+clipboard copy shortcut (Ctrl+Shift+C by default) while a window
+belonging to a malicious qube is in focus. After that, the impact for
+each of the two cases is as follows:
+
+1. The malicious qube can inject content into the global clipboard at a
+   time when the global clipboard is supposed to be empty (after content
+   has been pasted from the global clipboard, which normally clears the
+   clipboard). This does not affect normal usage, in which the user
+   first copies from a non-malicious qube to the global clipboard, then
+   pastes from the global clipboard into another qube, because copying
+   user-selected content to the global clipboard replaces whatever
+   malicious content might be there with the user-selected content, and
+   the malicious qube can't inject malicious content until after the
+   user-selected content has been pasted. However, if the user fails to
+   copy user-selected content to the global clipboard prior to pasting
+   or accidentally pastes from the global clipboard twice in a row
+   (e.g., due to forgetting or pressing keys incorrectly), then any
+   paste actions not preceded by non-malicious copy actions could
+   contain maliciously-injected content.
+
+2. The malicious qube can clear the contents of the global clipboard
+   when it should not be able to do so. This merely amounts to a
+   denial-of-service attack, but it's included here for completeness.
+
+In both cases, both dom0 notifications and the Global Clipboard widget
+continue to accurately report both the size of the global clipboard
+contents and their source (i.e., the qube from which they were copied to
+the global clipboard), which may alert users to any attempted attacks.
+In addition, such a notification normally appears immediately after the
+user presses the global clipboard copy shortcut (Ctrl+Shift+C by
+default), but in the cases described above, no such notification would
+appear (since the malicious qube is intentionally delaying the time at
+which it copies content to the global clipboard), which may, again,
+alert users to any attempted attacks.
+
+Affected systems
+-----------------
+
+All supported Qubes OS releases are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0 and any template used for the Interface Qube:
+  - qubes-gui-daemon package, version 4.3.19
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. Once the packages are
+available to your Qubes OS system, you should install them as described
+in the "User action" section above.
+
+After you have installed the packages listed above, you must all
+running qubes in order for the security updates to take effect.
+
+Credits
+--------
+
+The issue was first reported by hippalecryon, followed soon after by
+faycalbaklouti.
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://github.com/QubesOS/qubes-secpack/blob/main/QSBs/qsb-013-2015.txt
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

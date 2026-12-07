@@ -48,9 +48,9 @@ fix ineffective in two cases:
    if a valid request from that qube to copy to the global clipboard
    wouldn't have been allowed anyway.
 
-Additionally, the timestamp check mishandled wrapping of the X11
-time value, which made the previous QSB-13 fix ineffective after
-around ~50 days of system uptime.
+Additionally, the timestamp check mishandled wrapping of the X11 time
+value, which made the previous QSB-13 fix ineffective after around 50
+days of system uptime.
 
 Impact
 -------
@@ -92,7 +92,7 @@ which it copies content to the global clipboard), which may, again,
 alert users to any attempted attacks.
 
 The ineffective timestamp check has the same impact as the original
-QSB-13, limited to a time around ~50 days of the system uptime.
+QSB-13, limited to a time around 50 days of the system uptime.
 
 Affected systems
 -----------------

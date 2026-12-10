@@ -1,0 +1,126 @@
+
+             ---===[ Qubes Security Bulletin 129 ]===---
+
+                              2026-12-10
+
+        Use after free in Linux PV backends (XSA-544, XSA-546)
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+On 2026-12-10, the Xen Project published the security advisories below.
+
+XSA-544 [5] "Linux: frontends and backends can trigger UAF in each other":
+
+| The fix of XSA-332 introduced delayed handling of events in order to
+| avoid continuous event handling in the kernel in case of event storms.
+| 
+| In case a frontend or a backend sets its connection state to "0", the
+| other side will normally react with removing the connected device.
+| 
+| In case an event has been delayed, handling it might access memory
+| which has been freed when the device was removed. Accesses include
+| writing to such memory, which might be in other use already.
+| 
+| Additionally the xen-blkback driver has a delayed handling of tearing
+| down some data, which might access the same memory area as the delayed
+| event handling, potentially causing the same problems.
+
+XSA-546 [6] "Linux: possible memory corruption via multicast filter addresses":
+
+| The Linux kernel xen-netback driver allows the frontend to add or
+| remove multicast addresses to a filter list.
+| 
+| Adding or removing entries to or from the list is not protected by a
+| lock, so in a configuration with multiple queues for one interface
+| concurrent add/remove multicast address entries can result in a
+| corrupted list.
+
+Impact
+-------
+
+Both issues allow a PV frontend driver to trigger an user-after-free
+issue in a backend driver. This, when successfully exploited, may
+allow compromising the backend (although the most probable outcome is
+a crash, which also prevent further exploitation attempts).
+
+Both issues affect xen-netback, meaning a qube with netvm attached may
+attempt to attack its netvm. XSA-544 additionally allows backend to
+attack the frontend too, which translates in Qubes OS to netvm
+attacking its network-connected qubes.
+
+XSA-544 affects also xen-blkback, meaning any qube may attempt to
+attack dom0 (which hosts disk backends). Additionally, this issue
+allows backend to attack the frontend, meaning for example USB device
+attached as a block device (using qvm-block tool, or the device
+widget) can attempt an attack on the qube to which the device got
+attached.
+
+Affected systems
+-----------------
+
+All supported Qubes OS releases are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0:
+  - Linux kernel packages, version 7.3.7-2, 6.18.66-2, 6.12.120-2
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. Once the packages are
+available to your Qubes OS system, you should install them as described
+in the "User action" section above.
+
+After you have installed the packages listed above, you must restart
+dom0 in order for the security updates to take effect.
+
+If you use Anti Evil Maid, you must reseal your secret passphrase to new
+PCR values, as PCR18+19 changes when Linux binaries are updated.
+
+By default, qube kernels are provided by dom0. However, advanced users
+may instead opt to install a different kernel inside of a qube, e.g.,
+from an upstream distribution like Fedora or Debian. [3] Such users
+should consult that distribution's update channels for any kernel
+updates that might be relevant to this bulletin.
+
+Credits
+--------
+
+See the original Xen Security Advisories. [5][6]
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://xenbits.xen.org/xsa/advisory-544.html
+[6] https://xenbits.xen.org/xsa/advisory-546.html
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

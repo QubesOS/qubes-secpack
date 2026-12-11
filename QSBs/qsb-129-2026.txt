@@ -47,21 +47,20 @@ Impact
 -------
 
 Both issues allow a PV frontend driver to trigger an user-after-free
-issue in a backend driver. This, when successfully exploited, may
-allow compromising the backend (although the most probable outcome is
-a crash, which also prevent further exploitation attempts).
+issue in a backend driver. This, when successfully exploited, may allow
+compromising the backend (although the most probable outcome is a
+crash).
 
 Both issues affect xen-netback, meaning a qube with netvm attached may
 attempt to attack its netvm. XSA-544 additionally allows backend to
-attack the frontend too, which translates in Qubes OS to netvm
-attacking its network-connected qubes.
+attack the frontend too, which translates in Qubes OS to netvm attacking
+its network-connected qubes.
 
-XSA-544 affects also xen-blkback, meaning any qube may attempt to
-attack dom0 (which hosts disk backends). Additionally, this issue
-allows backend to attack the frontend, meaning for example USB device
-attached as a block device (using qvm-block tool, or the device
-widget) can attempt an attack on the qube to which the device got
-attached.
+XSA-544 affects also xen-blkback, meaning any qube may attempt to attack
+dom0 (which hosts disk backends). Additionally, this issue allows
+backend to attack the frontend, meaning for example USB device attached
+as a block device (using qvm-block tool, or the device widget) can
+attempt an attack on the qube to which the device got attached.
 
 Affected systems
 -----------------

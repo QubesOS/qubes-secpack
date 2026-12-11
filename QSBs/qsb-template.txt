@@ -47,12 +47,14 @@ encountering more bugs, you can enable the security-testing repositories
 either temporarily (for a single update) or permanently. [2] Dom0,
 templates, and standalones each have their own security-testing
 repositories, which can be enabled independently of one another. [3][4]
+
 If you do not have the relevant security-testing repositories enabled
 while security updates are in security-testing, you must wait until they
 migrate to the current (stable) repositories, which generally takes one
-to two weeks but may be expedited in urgent cases. Once the packages are
-available to your Qubes OS system, you should install them as described
-in the "User action" section above.
+to two weeks but may be expedited in urgent cases. You can monitor the
+migration status of packages in the updates-status repository. [5] Once
+the packages are available to your Qubes OS system, you should install
+them as described in the "User action" section above.
 
 TODO:
 After you have installed the packages listed above, you must restart
@@ -74,6 +76,7 @@ References
 [2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
 [3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
 [4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://github.com/QubesOS/updates-status/issues
 TODO
 
 --

@@ -1,0 +1,103 @@
+
+             ---===[ Qubes Security Bulletin 130 ]===---
+
+                             2026-12-15
+
+              IOMMU handling issues (XSA-537, XSA-538)
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+On 2026-12-15, the Xen Project published the security advisories below.
+
+XSA-537 [6], "x86: Incorrect IOMMU flushing in XENMEM_add_to_physmap and
+XEN_DMOP_relocate_memory" (CVE-2026-119786):
+
+| For HVM and PVH guests, Xen defers the IOMMU TLB flush done in
+| xenmem_add_to_physmap_one() to its caller xenmem_add_to_physmap() which is
+| used to implement XENMEM_add_to_physmap and XEN_DMOP_relocate_memory
+| hypercalls.  However the IOMMU flush done in xenmem_add_to_physmap() might
+| not be wide enough.
+|
+| This may leave stale IOMMU TLB entries, allowing the guest access to memory
+| no longer assigned to it.
+
+XSA-538 [7], "x86/NPT: use-after-free due to GFN truncation" (CVE-2026-119787):
+| When descending NPT page tables, truncation of the incoming GFN can
+| occur, as it is expected that the upper bits are all zero.  Due to a
+| missing bounds check they may not be, resulting in P2M and IOMMU
+| mappings to potentially go out of sync: An entry may thus later be
+| removed from the P2M (as the authoritative source) wihtout also being
+| removed from the IOMMU page tables.
+
+Impact
+-------
+
+A qube with a PCI device (like sys-net or sys-usb in the default
+installation) may be able to compromise the whole system.
+
+Affected systems
+-----------------
+
+All supported Qubes OS versions are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0:
+  - Xen packages, version 4.19.6-8
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. You can monitor the
+migration status of packages in the updates-status repository. [5] Once
+the packages are available to your Qubes OS system, you should install
+them as described in the "User action" section above.
+
+After you have installed the packages listed above, you must restart
+dom0 in order for the security updates to take effect.
+
+If you use Anti Evil Maid, you must reseal your secret passphrase to new
+PCR values, as PCR18+19 changes when Xen binaries are updated.
+
+Credits
+--------
+
+See the original Xen Security Advisories. [6][7]
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://github.com/QubesOS/updates-status/issues
+[6] https://xenbits.xen.org/xsa/advisory-537.html
+[7] https://xenbits.xen.org/xsa/advisory-538.html
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

@@ -3,7 +3,7 @@
 
                              2026-12-15
 
-              IOMMU handling issues (XSA-537, XSA-538)
+            Xen memory handling issues (XSA-537, XSA-538)
 
 User action
 ------------
@@ -40,8 +40,12 @@ XSA-538 [7], "x86/NPT: use-after-free due to GFN truncation" (CVE-2026-119787):
 Impact
 -------
 
-A qube with a PCI device (like sys-net or sys-usb in the default
-installation) may be able to compromise the whole system.
+The vulnerability described in XSA-537 might allow a qube with a
+passedthrough PCI device (like sys-net or sys-usb in the default
+installation) to compromise the whole system.
+
+The vulnerability described in XSA-538 might allow a PVM or HVM qube to
+compromise the whole system.
 
 Affected systems
 -----------------

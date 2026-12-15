@@ -21,41 +21,44 @@ XSA-537 [6], "x86: Incorrect IOMMU flushing in XENMEM_add_to_physmap and
 XEN_DMOP_relocate_memory" (CVE-2026-119786):
 
 | For HVM and PVH guests, Xen defers the IOMMU TLB flush done in
-| xenmem_add_to_physmap_one() to its caller xenmem_add_to_physmap() which is
-| used to implement XENMEM_add_to_physmap and XEN_DMOP_relocate_memory
-| hypercalls.  However the IOMMU flush done in xenmem_add_to_physmap() might
-| not be wide enough.
+| xenmem_add_to_physmap_one() to its caller xenmem_add_to_physmap()
+| which is used to implement XENMEM_add_to_physmap and
+| XEN_DMOP_relocate_memory hypercalls.  However the IOMMU flush done in
+| xenmem_add_to_physmap() might not be wide enough.
 |
-| This may leave stale IOMMU TLB entries, allowing the guest access to memory
-| no longer assigned to it.
+| This may leave stale IOMMU TLB entries, allowing the guest access to
+| memory no longer assigned to it.
 
-XSA-538 [7], "x86/NPT: use-after-free due to GFN truncation" (CVE-2026-119787):
+XSA-538 [7], "x86/NPT: use-after-free due to GFN truncation"
+(CVE-2026-119787):
+
 | When descending NPT page tables, truncation of the incoming GFN can
 | occur, as it is expected that the upper bits are all zero.  Due to a
 | missing bounds check they may not be, resulting in P2M and IOMMU
 | mappings to potentially go out of sync: An entry may thus later be
-| removed from the P2M (as the authoritative source) wihtout also being
+| removed from the P2M (as the authoritative source) without also being
 | removed from the IOMMU page tables.
 
 Impact
 -------
 
-The vulnerability described in XSA-537 might allow a qube with a
-passedthrough PCI device (like sys-net or sys-usb in the default
-installation) to compromise the whole system.
+XSA-537: A malicious qube using PCI-device passthrough (including
+sys-net and sys-usb in the default configuration) can attempt to exploit
+this vulnerability in order to compromise Qubes OS.
 
-The impact of the vulnerability described in XSA-538 on Qubes' Xen
-configuration is, at time of writing, not fully clear to us. If Qubes is
-affected it might allow a PVM or HVM qube to compromise the whole
-system.
+XSA-538: At present, the impact on the specific Xen configuration used
+in Qubes OS is not fully clear. If Qubes is affected, it might be
+possible for a malicious PVM or HVM qube to attempt to exploit this
+vulnerability in order to compromise Qubes OS.
 
 Affected systems
 -----------------
 
-All supported Qubes OS versions are affected.
+All supported Qubes OS releases are affected.
 
-XSA-538 affects only AMD systems, but XSA-537 affects both Intel and
-AMD.
+XSA-537 affects both Intel and AMD systems.
+
+XSA-538 affects only AMD systems.
 
 Patching
 ---------

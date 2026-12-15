@@ -15,21 +15,21 @@ described in the "Patching" section below.
 Summary
 --------
 
-On 2026-12-15, the Xen Project published XSA-552, "x86: race between update
-and replacement of a vCPU's time area" (CVE-2026-142569) [6]:
+On 2026-12-15, the Xen Project published XSA-552, "x86: race between
+update and replacement of a vCPU's time area" (CVE-2026-142569) [6]:
 
 | x86 guests can register, for each vCPU, an area of their memory which
 | Xen keeps updated with time information.  A guest can modify the
 | registration for one vCPU from another vCPU, resulting in an update to
 | the time information in the area.  If multiple modifications rate, the
-| new contents can be written into an address which has been unmapped, or
-| reused for a new purpose.
+| new contents can be written into an address which has been unmapped,
+| or reused for a new purpose.
 
 Impact
 -------
 
-Any qube with more than one vCPU (default in Qubes OS is 2) may
-attempt to exploit this vulnerability to compromise the whole system.
+Any qube with more than one vCPU (default in Qubes OS is 2) may attempt
+to exploit this vulnerability to compromise the whole system.
 
 Affected systems
 -----------------

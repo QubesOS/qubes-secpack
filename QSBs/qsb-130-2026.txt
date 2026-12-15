@@ -52,6 +52,9 @@ Affected systems
 
 All supported Qubes OS versions are affected.
 
+XSA-538 affects only AMD systems, but XSA-537 affects both Intel and
+AMD.
+
 Patching
 ---------
 

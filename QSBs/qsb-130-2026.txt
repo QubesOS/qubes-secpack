@@ -44,8 +44,10 @@ The vulnerability described in XSA-537 might allow a qube with a
 passedthrough PCI device (like sys-net or sys-usb in the default
 installation) to compromise the whole system.
 
-The vulnerability described in XSA-538 might allow a PVM or HVM qube to
-compromise the whole system.
+The impact of the vulnerability described in XSA-538 on Qubes' Xen
+configuration is, at time of writing, not fully clear to us. If Qubes is
+affected it might allow a PVM or HVM qube to compromise the whole
+system.
 
 Affected systems
 -----------------

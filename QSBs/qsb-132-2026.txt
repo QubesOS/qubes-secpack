@@ -21,19 +21,21 @@ their frames or title bars from the window manger, nor does the window
 manager determine their positions. This feature is used for application
 menus, tooltips, and similar accessory windows.
 
-Fix for QSB-072 implemented protection against changing the
-override-redirect flag while the window is visible (mapped).
-Unfortunately, that protection improperly handled a case where window
-is minimized by the window manager - in that case it appears to be
-unmapped (so, the gui daemon allowed override-redirect flag change),
-but it is still managed by the window manager.
+The fix for QSB-072 implemented protection against changing the
+override-redirect flag while the window is visible (mapped). That
+protection improperly handled the case in which the window is minimized
+by the window manager. In that case, the window appears to be unmapped
+(causing the GUI daemon to allow the override-redirect flag to change)
+even though it is still managed by the window manager. [6]
 
 Impact
 -------
 
-A malicious qube for which user minimized a window can draw over its
-window decorations (title bar, frame), to make it look like a window
-of another qube.
+If the user minimizes a window belonging to a malicious qube, that qube
+can draw over that window's decorations (title bar and colored frame).
+For example, the qube might attempt to make its window look like it
+belongs to another, more trusted qube, in order to try to deceive the
+user.
 
 Affected systems
 -----------------
@@ -69,12 +71,7 @@ the packages are available to your Qubes OS system, you should install
 them as described in the "User action" section above.
 
 The user session must be restarted afterward in order for the updates to
-take effect, e.g., by logging out then logging back in.
-
-Credits
---------
-
-The issue has been disclosed publicly[6].
+take effect, e.g., by logging out in dom0, then logging back in.
 
 References
 -----------

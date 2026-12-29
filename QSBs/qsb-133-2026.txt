@@ -1,7 +1,7 @@
 
              ---===[ Qubes Security Bulletin 133 ]===---
 
-                                2026-12-29
+                             2026-12-29
 
      PV qube may modify its own page tables using FPU (XSA-553)
 
@@ -19,27 +19,29 @@ On 2026-12-28, the Xen Project published XSA-553, "x86: PV emulation may
 invoke NULL put-FPU hook" (CVE-2026-161219) [6]:
 
 | PV guests are typically permitted to write to their page tables, with
-| those writes being emulated by the hypervisor.  Use of Floating Point Unit
-| (FPU, aka x87) instructions to write to page tables is supposed to be
-| rejected.  The internal ordering of operations, unfortunately, would then
-| result in FPU usage to nevertheless be ended by invoking the respective
-| hook.  That hook, for PV page table emulation, is NULL, allowing the guest
-| to have code of its own (when placed at the very start of the address
-| space) invoked when the SMEP feature is not in use.
+| those writes being emulated by the hypervisor.  Use of Floating Point
+| Unit (FPU, aka x87) instructions to write to page tables is supposed
+| to be rejected.  The internal ordering of operations, unfortunately,
+| would then result in FPU usage to nevertheless be ended by invoking
+| the respective hook.  That hook, for PV page table emulation, is NULL,
+| allowing the guest to have code of its own (when placed at the very
+| start of the address space) invoked when the SMEP feature is not in
+| use.
 
 Impact
 -------
 
-A PV qube (in default installation, that is only stubdomain hosting
-QEMU for a HVM qube) may compromise the whole host on affected
-hardware.
+On affected systems, a PV qube can attempt to exploit this vulnerability
+in order to compromise Qubes OS. By default, the only PV qubes in Qubes
+OS are stubdomains that host QEMU for HVM qubes.
 
 Affected systems
 -----------------
 
-Only systems without SMEP CPU feature are affected. That include Intel
-systems older than 3rd generation (Ivy Bridge, released in 2012) and AMD systems
-older than AMD Excavator (released in 2015).
+The only affected systems are those with CPUs that do not have
+Supervisor Mode Execution Protection (SMEP), such as Intel processors
+older than 3rd Generation Intel Core (Ivy Bridge, released in 2012) and
+AMD processors older than AMD Excavator (released in 2015).
 
 Patching
 ---------

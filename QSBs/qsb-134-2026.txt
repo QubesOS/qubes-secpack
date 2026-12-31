@@ -1,0 +1,84 @@
+
+             ---===[ Qubes Security Bulletin 134 ]===---
+
+                             2026-12-31
+
+            An unfocused qube may get the keyboard state
+
+User action
+------------
+
+Continue to update normally via the Qubes Update tool or its
+command-line equivalents [1] in order to apply the security updates
+described in the "Patching" section below.
+
+Summary
+--------
+
+A qube that do not have the input focus may get the current state of
+the keyboard (what keys are currently pressed) by placing a window
+under the mouse pointer. This happens because GUI daemon sends a
+`MSG_KEYMAP_NOTIFY`[6] event to synchronize current keyboard state
+whenever mouse enters the window - in case some key was
+pressed/released when mouse was over a window of another qube.
+But if a qube moves the window under the mouse pointer back and forth
+(next to the pointer, and back under it), it can trigger this event
+too.
+
+Impact
+-------
+
+A malicious qube can learn what user types on the keyboard into
+another qube, by constantly moving a small window under the mouse
+pointer.
+
+Affected systems
+-----------------
+
+All supported Qubes OS releases are affected.
+
+Patching
+---------
+
+The following packages contain security updates that address the
+vulnerabilities described in this bulletin:
+
+  For Qubes 4.3, in dom0 and template of an Interface Qube (if used):
+  - qubes-gui-daemon package, version 4.3.22
+
+These packages will migrate from the security-testing repositories to
+the current (stable) repositories after being tested by the community.
+This testing period is intended to catch bugs affecting Qubes OS
+stability before the packages reach the broader userbase. By default,
+the security-testing repositories are disabled in both dom0 and
+templates. If you wish to receive security updates faster at the risk of
+encountering more bugs, you can enable the security-testing repositories
+either temporarily (for a single update) or permanently. [2] Dom0,
+templates, and standalones each have their own security-testing
+repositories, which can be enabled independently of one another. [3][4]
+
+If you do not have the relevant security-testing repositories enabled
+while security updates are in security-testing, you must wait until they
+migrate to the current (stable) repositories, which generally takes one
+to two weeks but may be expedited in urgent cases. You can monitor the
+migration status of packages in the updates-status repository. [5] Once
+the packages are available to your Qubes OS system, you should install
+them as described in the "User action" section above.
+
+The user session must be restarted afterward in order for the updates to
+take effect, e.g., by logging out in dom0, then logging back in.
+
+
+References
+-----------
+
+[1] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-update.html
+[2] https://doc.qubes-os.org/en/latest/user/downloading-installing-upgrading/testing.html#updates
+[3] https://doc.qubes-os.org/en/latest/user/advanced-topics/how-to-install-software-in-dom0.html#testing-repositories
+[4] https://doc.qubes-os.org/en/latest/user/how-to-guides/how-to-install-software.html#testing-repositories
+[5] https://github.com/QubesOS/updates-status/issues
+[6] https://doc.qubes-os.org/en/latest/developer/system/gui.html
+
+--
+The Qubes Security Team
+https://www.qubes-os.org/security/

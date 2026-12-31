@@ -42,6 +42,10 @@ A malicious qube can learn what the user types on the keyboard into
 another qube by constantly moving a small window under the mouse
 pointer.
 
+The windows created by the attacker to recive the keyboard state are
+drawn with their correct border. But with clever timing and positioning
+and sizing the attacker can make them harder to notice.
+
 Affected systems
 -----------------
 

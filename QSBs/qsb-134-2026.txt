@@ -15,21 +15,31 @@ described in the "Patching" section below.
 Summary
 --------
 
-A qube that do not have the input focus may get the current state of
-the keyboard (what keys are currently pressed) by placing a window
-under the mouse pointer. This happens because GUI daemon sends a
-`MSG_KEYMAP_NOTIFY`[6] event to synchronize current keyboard state
-whenever mouse enters the window - in case some key was
-pressed/released when mouse was over a window of another qube.
-But if a qube moves the window under the mouse pointer back and forth
-(next to the pointer, and back under it), it can trigger this event
-too.
+In Qubes OS, as in most graphical operating systems, one window has
+focus at a time. When a window has focus, it receives user input in the
+form of mouse button clicks and key presses. In Qubes OS, each window is
+owned by a specific qube, and user input received by a window belonging
+to one qube is normally not supposed to be visible to any other qube.
+
+The Qubes GUI daemon sends a `MSG_KEYMAP_NOTIFY`[6] event to a qube in
+order to synchronize the current keyboard state whenever the mouse
+pointer enters a window belonging to that qube. This is intended to
+account for the scenario in which a key is pressed or released while the
+pointer is over a window belonging to another qube.
+
+A malicious qube can exploit this behavior by creating a small window
+and rapidly moving it back and forth under the mouse pointer, causing
+the stationary pointer to repeatedly reenter the small window,
+triggering a `MSG_KEYMAP_NOTIFY` event each time. Each time the event is
+triggered, the malicious qube learns which keys were pressed in other
+qubes during the brief period of time during which the small window was
+not under the pointer.
 
 Impact
 -------
 
-A malicious qube can learn what user types on the keyboard into
-another qube, by constantly moving a small window under the mouse
+A malicious qube can learn what the user types on the keyboard into
+another qube by constantly moving a small window under the mouse
 pointer.
 
 Affected systems
@@ -43,7 +53,7 @@ Patching
 The following packages contain security updates that address the
 vulnerabilities described in this bulletin:
 
-  For Qubes 4.3, in dom0 and template of an Interface Qube (if used):
+  For Qubes 4.3, in dom0 and the interface qube's template (if used):
   - qubes-gui-daemon package, version 4.3.22
 
 These packages will migrate from the security-testing repositories to
@@ -67,7 +77,6 @@ them as described in the "User action" section above.
 
 The user session must be restarted afterward in order for the updates to
 take effect, e.g., by logging out in dom0, then logging back in.
-
 
 References
 -----------
